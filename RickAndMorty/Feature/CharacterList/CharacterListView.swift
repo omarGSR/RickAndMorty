@@ -58,26 +58,28 @@ struct CharacterListView: View {
             
         case .showList:
             
-                List {
-                    ForEach(viewModel.filteredCharacters, id: \.listIdentify) { character in
-                        
-                        NavigationLink {
-                            
-                            DetailCharacterView(
-                                viewModel: AppContainer.shared.makeDetailCharacterVM(character: character)
-                            ) { updatedCharacter in
-                                viewModel.updateCharacter(updatedCharacter)
-                            }
-                            
-                        } label: {
-                            CharacterRowView(character: character)
-                        }
-                    }
+            List {
+                ForEach(viewModel.filteredCharacters, id: \.listIdentify) { character in
                     
-                    if !viewModel.isSearching {
-                        footerListPagination
+                    NavigationLink(value: character) {
+                        CharacterRowView(character: character)
                     }
                 }
+                
+                if !viewModel.isSearching {
+                    footerListPagination
+                }
+            }
+            
+            .navigationDestination(for: Character.self) { character in
+                DetailCharacterView(
+                    viewModel: AppContainer.shared.makeDetailCharacterVM(character: character)
+                ) { updatedCharacter in
+                    viewModel.updateCharacter(updatedCharacter)
+                }
+                
+            }
+            
             
         case .idle, .fetchFirstRemote:
             
