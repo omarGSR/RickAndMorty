@@ -7,6 +7,7 @@
 
 import Foundation
 import Observation
+import SwiftUI
 
 @MainActor
 @Observable
@@ -49,6 +50,14 @@ final class DetailCharacterVM {
     
     var errorAlert: Error?
     var isSyncing: Bool = false
+    
+    var isConnected: Bool {
+        networkMonitor.isConnected
+    }
+    
+    var colorConnectivity: Color {
+        networkMonitor.isConnected ? .green : .red
+    }
     
     
     var needSyncFromServer: Bool {
