@@ -34,6 +34,14 @@ struct DetailCharacterView: View {
             Spacer()
         }
         .errorAlert(error: $viewModel.errorAlert)
+        
+        .onAppear {
+            viewModel.test()
+        }
+        .onDisappear {
+         //  better in viewmodel deinit
+         //   viewModel.cancelDebouncer()
+        }
     }
     
     private var header: some View {

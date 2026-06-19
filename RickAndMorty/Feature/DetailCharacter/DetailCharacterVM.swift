@@ -13,8 +13,11 @@ import Observation
 final class DetailCharacterVM {
     
     private var character: Character
+   
     @ObservationIgnored
     private let aux: String
+    
+    private let debouncerSearch: Debouncer = .init(timeInSeconds: 5)
     
     var displayImageURL: URL? { character.imageURL }
     var displayName: String { character.name }
@@ -72,6 +75,17 @@ final class DetailCharacterVM {
         self.characterRepository = characterRepository
         
         aux = character.name
+    }
+
+    func test() {
+        
+        debouncerSearch.run { [weak self] in
+            print("END debouncer - \(self?.aux ?? "")")
+        }
+    }
+    
+    func cancelDebouncer() {
+        debouncerSearch.cancel()
     }
     
     @discardableResult
