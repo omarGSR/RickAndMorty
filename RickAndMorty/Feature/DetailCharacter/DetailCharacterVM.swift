@@ -13,6 +13,8 @@ import Observation
 final class DetailCharacterVM {
     
     private var character: Character
+    @ObservationIgnored
+    private let aux: String
     
     var displayImageURL: URL? { character.imageURL }
     var displayName: String { character.name }
@@ -68,6 +70,8 @@ final class DetailCharacterVM {
         self.character = character
         self.networkMonitor = networkMonitor
         self.characterRepository = characterRepository
+        
+        aux = character.name
     }
     
     @discardableResult
@@ -88,5 +92,10 @@ final class DetailCharacterVM {
             errorAlert = error
             return nil
         }
+    }
+    
+    deinit {
+        debouncerSearch.cancel()
+        print("deinit DETAIL CHARACTER VM \(aux)")
     }
 }

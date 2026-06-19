@@ -36,6 +36,7 @@ final class Debouncer {
     }
     
     deinit {
+        print("deinit debouncer")
         cancel()
     }
 }
