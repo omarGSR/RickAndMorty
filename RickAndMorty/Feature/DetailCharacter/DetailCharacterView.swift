@@ -24,6 +24,9 @@ struct DetailCharacterView: View {
         ScrollView {
             
             header
+            
+            colorBoxConnectivity
+            
             sectionInfo
             sectionLocation
                 .padding(.top, -Spacing.regular)
@@ -62,6 +65,35 @@ struct DetailCharacterView: View {
                 .descriptionItemStyle()
         }
         .padding(Spacing.regular)
+    }
+    
+    private var colorBoxConnectivity: some View {
+        HStack(spacing: Spacing.double) {
+            
+            VStack {
+                Text("direct\naccess")
+                    .font(.footnote)
+                Rectangle()
+                    .fill(viewModel.networkMonitor.isConnected ? .green : .red)
+                    .frame(width: 30, height: 30)
+            }
+            
+            VStack {
+                Text("computed\nvariable")
+                    .font(.footnote)
+                Rectangle()
+                    .fill(viewModel.isConnected ? .green : .red)
+                    .frame(width: 30, height: 30)
+            }
+            
+            VStack {
+                Text("vm.color\n")
+                    .font(.footnote)
+                Rectangle()
+                    .fill(viewModel.colorConnectivity)
+                    .frame(width: 30, height: 30)
+            }
+        }
     }
     
     private var sectionInfo: some View {
